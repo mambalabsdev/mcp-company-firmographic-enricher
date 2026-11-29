@@ -80,7 +80,7 @@ Price per event on the Apify FREE plan, from the live pricing record; paid Apify
 | Event | Price (USD) |
 | --- | --- |
 | Actor Start (`apify-actor-start`) | 0.00005 |
-| result (`apify-default-dataset-item`) | 0.004 |
+| Result (`result`) | 0.0035 |
 
 ## Full actor documentation
 
