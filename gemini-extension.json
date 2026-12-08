@@ -1,0 +1,25 @@
+{
+  "name": "mcp-company-firmographic-enricher",
+  "version": "1.2.2",
+  "description": "MCP server for the Mamba Labs Company Firmographic Enricher actor on Apify. Turn a company domain into structured firmographics: employee band, industry, HQ, founded year, revenue estimate, logo and description, with provenance. Clay-ready.",
+  "mcpServers": {
+    "mcp-company-firmographic-enricher": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-company-firmographic-enricher"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "APIFY_TOKEN",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true
+    }
+  ]
+}
