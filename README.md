@@ -6,6 +6,8 @@
 
 An MCP server that exposes the Mamba Labs Company Firmographic Enricher as a single tool. Install one package and give your MCP client a way to turn a company domain into structured firmographics, wrapping the Mamba Labs actor on Apify and returning Clay-ready flat JSON with source provenance.
 
+![Company Firmographic Enricher output sample](docs/screenshots/company-firmographic-enricher.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
