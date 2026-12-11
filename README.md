@@ -68,7 +68,9 @@ Get your token at https://console.apify.com/account/integrations, paste it in, a
 - `domains` (array): list of bare domains for batch processing. Takes precedence over `domain`.
 - `batchSize` (number): domains enriched concurrently per wave in batch mode. Default 5, maximum 10.
 - `skipCache` (boolean): force a fresh enrichment and ignore the 7 day result cache.
-- `failOnMostlyEmpty` (boolean): by default the run ends FAILED when more than half the rows resolve no firmographic field, and this tool then returns an error. The rows are still saved, each with `resolution_status` and `empty_reason`. Set false to end the run SUCCEEDED and get the rows back. Default true.
+- `failOnMostlyEmpty` (boolean): off by default, so a domain with no published firmographic field returns a row with null fields, `resolution_status`, and `empty_reason`, and the run ends SUCCEEDED. Set true to end the run FAILED when more than half the rows resolve no firmographic field. Default false.
+- `includeLinkedinUrl` (boolean): add `linkedin_company_url`, `linkedin_url_method`, and `linkedin_url_confidence`. Default false.
+- `includeHomepageLinks` (boolean): add `careers_page_url`, `x_url`, `facebook_url`, `instagram_url`, `youtube_url`, and `github_url` from the homepage links. No extra charge. Default false.
 - `max_charge_usd` (optional): a cost cap in USD for this run. The actor stops before an item that could take its charges past this amount. Omit it to rely on the maximum cost per run set in Apify.
 
 The tool starts the actor run and polls it to a finished status, so a long run is not cut off at 300 seconds. The run is allowed 1,800 seconds. If it is still going two minutes after that, the call stops waiting and returns the run ID with a link to it in the Apify Console, where the results land when it finishes. A run that does not succeed comes back as an error with its run ID and status.

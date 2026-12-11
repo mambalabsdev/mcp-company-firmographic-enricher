@@ -238,10 +238,18 @@ server.registerTool(
       failOnMostlyEmpty: z
         .boolean()
         .optional()
-        .describe("By default the run ends FAILED when more than half the rows resolve no firmographic field (industry, employee count, HQ, or founded year); the rows are still saved, each with resolution_status and empty_reason. Set false to end SUCCEEDED with a warning instead, so this tool returns the rows rather than an error. Default: true."),
+        .describe("Off by default: a domain that publishes no firmographic field returns a row with null fields, resolution_status, and empty_reason, and the run ends SUCCEEDED. Set true to end the run FAILED when more than half the rows resolve no firmographic field (industry, employee count, HQ, or founded year); the rows are saved either way. Default: false."),
+      includeLinkedinUrl: z
+        .boolean()
+        .optional()
+        .describe("Add linkedin_company_url, linkedin_url_method, and linkedin_url_confidence: the LinkedIn page the homepage links first, then a verified web search. No request goes to linkedin.com. No extra charge. Default: false."),
+      includeHomepageLinks: z
+        .boolean()
+        .optional()
+        .describe("Add careers_page_url, x_url, facebook_url, instagram_url, youtube_url, and github_url, read from the links on the homepage the run already fetched. A careers link counts on the company's own domain or a known applicant tracking system. No extra request, no extra charge. Default: false."),
     },
   },
-  async ({ domain, company_name, domains, batchSize, skipCache, failOnMostlyEmpty, max_charge_usd }) => {
+  async ({ domain, company_name, domains, batchSize, skipCache, failOnMostlyEmpty, includeLinkedinUrl, includeHomepageLinks, max_charge_usd }) => {
     if (
       (domain === undefined || domain === "") &&
       (!Array.isArray(domains) || domains.length === 0)
@@ -254,7 +262,7 @@ server.registerTool(
     return runActor(
       "YlUtLWjfPpqykmB8g",
       "Company Firmographic Enricher",
-      compact({ max_charge_usd, domain, company_name, domains, batchSize, skipCache, failOnMostlyEmpty }),
+      compact({ max_charge_usd, domain, company_name, domains, batchSize, skipCache, failOnMostlyEmpty, includeLinkedinUrl, includeHomepageLinks }),
     );
   },
 );
