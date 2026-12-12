@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@mambalabsdev/mcp-company-firmographic-enricher@1.2.2"
+        "@mambalabsdev/mcp-company-firmographic-enricher@1.2.4"
       ],
       "env": {
         "APIFY_TOKEN": "your-apify-token"
